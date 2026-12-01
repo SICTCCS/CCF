@@ -56,14 +56,15 @@ async function addAll() {
             //  console.log(idkbro["name"]+"-star")
         }
         //Fix for For loop addevent not working: https://stackoverflow.com/questions/36946159/adding-addeventlistener-in-loop-only-works-for-last-button THANK YOU SO MUCH
-        for (let l in items){
-            let currentCard = items[l]
-            let cardStar = document.getElementById(currentCard["name"]+"-star")
-            cardStar.addEventListener("click",() => {
-            addFavorite(currentCard);
-            console.log(favorites)
-            })
-        }
+        //Commenting out Favorites since it won't be finished in time
+        // for (let l in items){
+        //     let currentCard = items[l]
+        //     let cardStar = document.getElementById(currentCard["name"]+"-star")
+        //     cardStar.addEventListener("click",() => {
+        //     addFavorite(currentCard);
+        //     console.log(favorites)
+        //     })
+        // }
     })
 }
 
@@ -199,13 +200,13 @@ function addinterest(interest) {
 
 
 }
-
-function addFavoriteCards() {
-    document.getElementById("body-output").innerHTML = "";
-    for (let l in favorites) {
-        addCard(favorites[l]);
-    }
-}
+//Commenting out Favorites since it won't be finished in time
+// function addFavoriteCards() {
+//     document.getElementById("body-output").innerHTML = "";
+//     for (let l in favorites) {
+//         addCard(favorites[l]);
+//     }
+// }
 
 
 
@@ -229,7 +230,8 @@ document.getElementById("Construction").onclick = function() { addinterest("cons
 document.getElementById("ComputerTechnology").onclick = function() { addinterest("computer technology") };
 document.getElementById("AnimalScience/Agriculture").onclick = function() { addinterest("animal science/agriculture") };
 document.getElementById("search").onclick = function() { addinterest((document.getElementById("ui").value).toLowerCase()) };
-document.getElementById("favorite-view").onclick = function() { addFavoriteCards() };
+//Commenting out Favorites since it won't be finished in time
+// document.getElementById("favorite-view").onclick = function() { addFavoriteCards() };
 // document.getElementById("foyerBTN").onclick = function() { addFoyer() };
 // document.getElementById("assemblyBTN").onclick = function() { addAssembly() };
 // document.getElementById("autoServiceBTN").onclick = function() { addAuto() };
@@ -285,10 +287,11 @@ async function addCard(l) {
     }
 
     //Card start here
-    let setStar = "images/starUnchecked.png"
-    if (favorites.includes(l) == true){
-        setStar = "images/star.png"
-    }
+    //Commenting out Favorites since it won't be finished in time
+    // let setStar = "images/starUnchecked.png"
+    // if (favorites.includes(l) == true){
+    //     setStar = "images/star.png"
+    // }
     //div = div + `   </div>
     //<p class="card-text">{0}</p>
     //            </div>
@@ -309,14 +312,14 @@ async function addCard(l) {
         <div class="card mb-3" style="max-width: 95%;" align="left">
         <div class="row g-0">
         <div class="col-md-2">
-        <button style="height:50px;" id="{1}-star" class="star-button"><img src="{2}" style="height:100%;"  id="{1}star-img" ></button>
+        
         <img src="{0}" class="img-fluid rounded-start" style="padding:10px; object-fit:contain;" alt="{1} logo" >
         </div>
         <div class="col-md-7">
         <div class="card-body">
         
         <h5 class="card-title" style="font-size: 27px;">{1}</h5>
-        <div class="card-body">`.format(l["logo"], l["name"],setStar);
+        <div class="card-body">`.format(l["logo"], l["name"]);
     }
     else{
         var div = `
@@ -413,25 +416,25 @@ async function addCard(l) {
 
         // document.onclick=sortInterest(1)
 }
-
-function addFavorite(name){
-    let starImg = document.getElementById(name["name"]+"star-img")
-    console.log(name);
-    if (favorites.includes(name) == false){
-        favorites.push(name);
-        console.log(name+" added");
+//Commenting out Favorites since it won't be finished in time
+// function addFavorite(name){
+//     let starImg = document.getElementById(name["name"]+"star-img")
+//     console.log(name);
+//     if (favorites.includes(name) == false){
+//         favorites.push(name);
+//         console.log(name+" added");
         
-        starImg.src = "images/star.png"
-    }
-    else{
-        let nameIndex = favorites.indexOf(name)
-        delete favorites[nameIndex]
-        console.log(name+" removed");
-        console.log(favorites)
+//         starImg.src = "images/star.png"
+//     }
+//     else{
+//         let nameIndex = favorites.indexOf(name)
+//         delete favorites[nameIndex]
+//         console.log(name+" removed");
+//         console.log(favorites)
 
-        starImg.src = "images/starUnchecked.png"
-    }
-}
+//         starImg.src = "images/starUnchecked.png"
+//     }
+// }
 
 // jquerry to add function to a button that shows up when you scroll down a bit that wil take you back to the top of the screen
 $(window).scroll(function() {
